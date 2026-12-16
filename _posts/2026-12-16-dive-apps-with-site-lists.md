@@ -16,7 +16,9 @@ blyg_id: 01h0sfhpqnf9hps8mxbs0dp9a4
 ---
 
 
-This is all still a WIP
+This is all still a WIP, both the blog post, and the feature.
+
+## Back story
   
 I've been getting [invo](https://github.com/subsurface/subsurface/pulls?q=is%3Apr++involves%3Anotionparallax)[lved](C:\repos\blog\_drafts\dive-apps-with-site-lists.md) with the [Subsurface dive logging software](https://subsurface-divelog.org/) a bit recently. Mostly little things that affect me, and make my life better. (Selfishness leads to altruism it seems.)
 
@@ -38,9 +40,11 @@ flowchart LR
     osm_edit[Any OSM editor]
 ```
 
+## How it works
+
 It's made of a few pieces:
 
-## Open Street Map (OSM)
+### Open Street Map (OSM)
 OSM is an a mapping platform that is maintained by their community. People there are map nerds, they really care about the data, what it means, and how it's represented. So they love to get into complex discussions about the best way to describe things in the world. Which is perfect, because the places we go diving are in the world.
 
 It already has [tags for dive sites](https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving) (although I'm suggesting a [very slight tweak to them](https://wiki.openstreetmap.org/wiki/Talk:Tag:sport%3Dscuba_diving#Distinguishing_dive_areas,_entry_points_and_underwater_features)). It also has an open licence (ODbL) so the data can be reused freely. It even has an edit history and a bunch of editing tools to get the map to match the world, and to settle disputes about how the world really is. Most importantly it has stable-ish IDs so that other tools/apps/sites can reference it[^ont].
@@ -51,7 +55,7 @@ It already has [tags for dive sites](https://wiki.openstreetmap.org/wiki/Tag:spo
 
 Dive sites from OpenStreetMap around Dahab, displayed in Subsurface through a prototype of the map UI
 
-## OSM-dive-data
+### OSM-dive-data
 
 This is a really simple [repo](https://github.com/notionparallax/osm-dive-data) that has a GitHub action that pulls the dive related data from OSM using their Overpass tool. It has a [map](https://notionparallax.github.io/osm-dive-data/) for sanity checking, but the important part is [the data](https://github.com/notionparallax/osm-dive-data/tree/data). That's a GeoJSON file with one site per line. Every time there's a change when the action runs, it s commits the change. So when a client wants an update they only have to pull those new changes. That makes it super light on data when you're out and about, and it means that no data about where you're diving gets sent to a server. It also works offline when you're in the jungle or on a boat.
 
@@ -59,38 +63,47 @@ This is a really simple [repo](https://github.com/notionparallax/osm-dive-data) 
 
 As of 15 December there are 4,336 sites in there.
 
-## OSM-divespot
+### OSM-divespot
 
-This is another [repo](https://github.com/notionparallax/osm-divespot) that runs a [tool](https://notionparallax.github.io/osm-divespot/) that adds and edits dive sites. When you zoom into where you want to add a site it guides you so that you make a good quality contribution, starting with chacking if there's already a site nearby that you should be editing instead of duplicating it.
+This is another [repo](https://github.com/notionparallax/osm-divespot) that runs a [tool](https://notionparallax.github.io/osm-divespot/) that adds and edits dive sites. When you zoom into where you want to add a site it guides you so that you make a good quality contribution, starting with checking if there's already a site nearby that you should be editing instead of duplicating it.
 
-[edits made with it](https://resultmaps.neis-one.org/osm-changesets?comment=osmdivespot)
-- checks what's already nearby, then saves under your own OSM account
-- any dive log can link to it with the details filled in:
+Somehow it's ended up being another one of my sites that don't have a server. You authenticate with your OSM account and the [edits](https://resultmaps.neis-one.org/osm-changesets?comment=osmdivespot) go in.
+
+The main reason for it existing is that it can take site data through URL params, and so any dive log can send the user there with a simple link, something like this:
 
 ```txt
 https://notionparallax.github.io/osm-divespot/?lat=-33.7181&lon=151.3240&name=SS%20Duckenfield&depth=18&date=2026-11-30
 ```
 
+That [link](https://notionparallax.github.io/osm-divespot/?lat=-33.7181&amp;lon=151.3240&amp;name=SS%20Duckenfield&amp;depth=18&amp;date=2026-11-30), so if you've actually dived the SS Duckenfield wreck (I haven't) you can add some more data to it.
+
 ![Placing the pin]({{ site.baseurl }}/assets/26/12/osm-dives-divespot-place.png)
 
 ![Checking the exact tags before saving]({{ site.baseurl }}/assets/26/12/osm-dives-divespot-check-and-save.png)
 
-## Showing them in Subsurface
+Neither OSM-divespot or OSM-dive-data has any graphic design work at all done on them yet, so if you hate how they look, let the hate flow through you and turn it it into a design proposal please!
 
-- draft PR: [#5184](https://github.com/subsurface/subsurface/pull/5184)
-- flags are my sites, blue dots are OSM's
+### Showing them in Subsurface
+
+This idea started as a Subsurface PR ([#5184](https://github.com/subsurface/subsurface/pull/5184)), so all the examples are shown in Subsurface. Hopefully it'll be the first app to get this going too. They've got a large and active user base, so hopefully this will help them, and they'll be enthusiastic about adding sites.
 
 ![The world, in Subsurface]({{ site.baseurl }}/assets/26/12/osm-dives-subsurface-world.png)
 
 ![Sydney, in Subsurface]({{ site.baseurl }}/assets/26/12/osm-dives-subsurface-sydney.png)
 
+Flags are my sites, the blue dots are from OSM.
+
 ![Hovering over sites at Hemmoor (Kreidesee)]({{ site.baseurl }}/assets/26/12/osm-dives-subsurface-hemmoor-hover.gif)  
   
-## Showing them anywhere 
+Just to reiterate, this is a source of dive site data, so anyone can query it to to form the basis of a list of dive sites. If someone feels that sites should have a new piece of metadata, they can propose it, and make it happen, then everyone has it, and each app can choose to pass it on to it's users or not.
 
-## Where it could go
+### Where to next
 
-- mock-ups, not working code
+This whole thing is a draft PR. So there's a long way to go, but if it gets enough buy in, I'll finish building it, and then hopefully you'll be able to use it wherever you find your dive sites. Lobby your app maker to plug into this data source!
+
+These images show mock-ups, not working code[^mock]
+
+[^mock]: That's not _strictly_ true, Claude makes it easier to build semi working prototypes than to do it in Illustrator.
 
 ![Mock-up: site suggestions while logging a dive]({{ site.baseurl }}/assets/26/12/osm-dives-mockup-logging-a-dive.png)
 
@@ -150,6 +163,8 @@ https://notionparallax.github.io/osm-divespot/?lat=-33.7181&lon=151.3240&name=SS
 - [join in on the issue](https://github.com/subsurface/subsurface/issues/4589)
 
 ---
+
+## App List
 
 93 apps, compiled 16 December 2026 from ScubaBoard, the App Store, GitHub and web searches. Apps from dive computer manufacturers and wreck-only databases are left out.
 
