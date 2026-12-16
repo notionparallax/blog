@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Dive apps with a built-in dive site list, launched since 2024"
+title: "Dive apps with a built-in dive site list"
 date: 2026-12-16 12:00:00 +11:00
 type: post
 published: true
@@ -40,27 +40,29 @@ flowchart LR
 It's made of a few pieces:
 
 ## Open Street Map (OSM)
-people there are map nerds, they really care about the data, what it means, and how it's represented.
+OSM is an a mapping platform that is maintained by their community. People there are map nerds, they really care about the data, what it means, and how it's represented. So they love to get into complex discussions about the best way to describe things in the world. Which is perfect, because the places we go diving are in the world.
 
-- already has [tags for dive sites](https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving), stable-ish ids, an open licence (ODbL), an edit history
-- anyone can fix a wrong site
-- the ontology question: is "the dive site" the lake, the pier, or the sunken plane? [Wiki](https://wiki.openstreetmap.org/wiki/Talk:Tag:sport%3Dscuba_diving#Distinguishing_dive_areas,_entry_points_and_underwater_features), [forum](https://community.openstreetmap.org/t/dive-sites-telling-the-site-the-entry-and-the-things-divers-visit-underwater-apart/151208)
-- example: [Kreidesee](https://www.openstreetmap.org/#map=16/53.6988/9.1320), 58 dive features, and no dive tag on the lake itself
+It already has [tags for dive sites](https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving) (although I'm suggesting a [very slight tweak to them](https://wiki.openstreetmap.org/wiki/Talk:Tag:sport%3Dscuba_diving#Distinguishing_dive_areas,_entry_points_and_underwater_features)). It also has an open licence (ODbL) so the data can be reused freely. It even has an edit history and a bunch of editing tools to get the map to match the world, and to settle disputes about how the world really is. Most importantly it has stable-ish IDs so that other tools/apps/sites can reference it[^ont].
+
+[^ont]: the ontology question: is "the dive site" the lake, the pier, or the sunken plane? [Wiki](https://wiki.openstreetmap.org/wiki/Talk:Tag:sport%3Dscuba_diving#Distinguishing_dive_areas,_entry_points_and_underwater_features), [forum](https://community.openstreetmap.org/t/dive-sites-telling-the-site-the-entry-and-the-things-divers-visit-underwater-apart/151208). For example: [Kreidesee](https://www.openstreetmap.org/#map=16/53.6988/9.1320), 58 dive features, and no dive tag on the lake itself, vs [Little Blue Lake](https://www.openstreetmap.org/search?query=little+blue+lake&zoom=10&minlon=139.76806640625003&minlat=-38.245730236135316&maxlon=141.35284423828128&maxlat=-37.36360851770405#map=19/-37.927738/140.679692&layers=PND) which has an access point ([the pier](https://www.openstreetmap.org/node/14462580053)) and a dive area ([the lake boundary](https://www.openstreetmap.org/way/96196597)), and once someone maps where the car is, that could go in as an _attraction_.
 
 ![Dive sites from OpenStreetMap around Dahab, in Subsurface]({{ site.baseurl }}/assets/26/12/osm-dives-subsurface-dahab.png)
 
+Dive sites from OpenStreetMap around Dahab, displayed in Subsurface through a prototype of the map UI
+
 ## OSM-dive-data
 
-- [repo](https://github.com/notionparallax/osm-dive-data), [map](https://notionparallax.github.io/osm-dive-data/), [the data](https://github.com/notionparallax/osm-dive-data/tree/data)
-- one GeoJSON file, one site per line, so git only moves the changes
-- 4,235 sites on 2 December, 4,336 on 15 December
-- a file, not an API: works offline on a boat, nobody learns where you're looking, no server to pay for
+This is a really simple [repo](https://github.com/notionparallax/osm-dive-data) that has a GitHub action that pulls the dive related data from OSM using their Overpass tool. It has a [map](https://notionparallax.github.io/osm-dive-data/) for sanity checking, but the important part is [the data](https://github.com/notionparallax/osm-dive-data/tree/data). That's a GeoJSON file with one site per line. Every time there's a change when the action runs, it s commits the change. So when a client wants an update they only have to pull those new changes. That makes it super light on data when you're out and about, and it means that no data about where you're diving gets sent to a server. It also works offline when you're in the jungle or on a boat.
 
 ![Every dive site in the extract]({{ site.baseurl }}/assets/26/12/osm-dives-extract-map.png)
 
+As of 15 December there are 4,336 sites in there.
+
 ## OSM-divespot
 
-- [the tool](https://notionparallax.github.io/osm-divespot/), [repo](https://github.com/notionparallax/osm-divespot), [edits made with it](https://resultmaps.neis-one.org/osm-changesets?comment=osmdivespot)
+This is another [repo](https://github.com/notionparallax/osm-divespot) that runs a [tool](https://notionparallax.github.io/osm-divespot/) that adds and edits dive sites. When you zoom into where you want to add a site it guides you so that you make a good quality contribution, starting with chacking if there's already a site nearby that you should be editing instead of duplicating it.
+
+[edits made with it](https://resultmaps.neis-one.org/osm-changesets?comment=osmdivespot)
 - checks what's already nearby, then saves under your own OSM account
 - any dive log can link to it with the details filled in:
 
