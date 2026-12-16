@@ -4,7 +4,7 @@ title: "Dive apps with a built-in dive site list, launched since 2024"
 date: 2026-12-16 12:00:00 +11:00
 type: post
 published: true
-status: draft
+status: publish
 categories: []
 tags: []
 author-name: Ben Doherty
