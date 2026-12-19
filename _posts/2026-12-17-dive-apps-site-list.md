@@ -12,6 +12,7 @@ author-name: Ben Doherty
 description: "109 dive apps and websites that come with a list of dive sites, with how many sites each claims and where they say the sites came from."
 twitter-body: ""
 featuredimg:
+blyg_id: 6mn2xz6ggrhdj65rm8qmx3w9ap
 ---
 
 These are the dive apps and websites I could find that come with their own list of dive sites. I made it while working on [a shared, open list of dive sites for dive apps to build on]({% post_url 2026-12-16-dive-apps-with-site-lists %}), because I wanted to know who might use one, and where their sites come from now.
