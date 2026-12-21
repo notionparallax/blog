@@ -78,7 +78,7 @@ The list is probably incomplete, especially for Android-only and web-only apps.
 | 45 | [Where2Dive](https://where2dive.pages.dev/about) | Mar 2026 | 182 | 10 regions | "Open data" and community | – | iOS, web | Web search |
 | 46 | [THALIVUE](https://apps.apple.com/app/id6818677666) | Oct 2026 | 120 | Not stated | – | – | iOS | App Store |
 | 47 | [ScubaAtlas](https://scubaatlas.cc/sites) | After Feb 2026 | 116 | World | – | – | Web | Web search |
-| 48 | [SharkPoint](https://sharkpoint.app) | Nov 2026 | Thousands | World | Includes OpenDiveMap | – | iOS, Android | App Store |
+| 48 | [SharkPoint](https://sharkpoint.app) | Nov 2026 | 6,000+ | World (140 countries) | Includes OpenDiveMap | – |  iOS, Android, Mac, Windows, Linux, web | App Store |
 | 49 | [Divevia](https://apps.apple.com/app/id6775374630) | Jun 2026 | Thousands | World | – | – | iOS | App Store |
 | 50 | [CURRENTly](https://www.divecurrently.com) | Jun 2026 | Thousands | World | – | – | iOS, Android | Web search |
 | 51 | [Blue Trails](https://bluetrails.eu) | May 2026 | Thousands | Not stated | – | – | iOS, Android | App Store |
