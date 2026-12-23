@@ -842,6 +842,11 @@ article.post table {
     overflow-x: auto;
 }
 
+/* stop thumbnails in table cells being squashed when the table scrolls */
+article.post td img {
+    max-width: none;
+}
+
 article.post .small-caps {
     font-style: initial;
     font-variant: all-small-caps;

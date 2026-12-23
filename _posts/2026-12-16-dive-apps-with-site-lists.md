@@ -142,15 +142,15 @@ These images show mock-ups, not working code[^mock]
 
 ## More than 100 apps
 
-- [109 apps and websites with a site list]({% post_url 2026-12-17-dive-apps-site-list %}), at least 87 of them released in 2026, at least 19 in November alone
+- [110 apps and websites with a site list]({% post_url 2026-12-17-dive-apps-site-list %}), at least 87 of them released in 2026, at least 19 in November alone
 - [xkcd 927](https://xkcd.com/927/)
-- 71 of the 109 don't say where their sites came from
+- 71 of the 110 don't say where their sites came from
 - a dozen or so already use OSM data. How many send fixes back?
 - [Dive Vibe](https://divevibe.io): [its data repo](https://github.com/jbunderwater/dive-vibe-community), and the [ScubaBoard thread](https://scubaboard.com/community/threads/i-open-sourced-a-database-of-2-800-dive-sites-across-122-destinations-free-for-everyone.667171/) where people correct it, [my post there](https://scubaboard.com/community/threads/i-open-sourced-a-database-of-2-800-dive-sites-across-122-destinations-free-for-everyone.667171/post-10869020)
 
 ## Where those tokens could have gone
 
-- a few really great dive logs, instead of 109 new ones
+- a few really great dive logs, instead of 110 new ones
 - open source ones that would take the help: [Subsurface](https://github.com/subsurface/subsurface), [Submersion](https://submersion.app), [OpenDiving](https://opendiving.app)
 - why starting a new one is easier than joining an old one
 - the cost to maintainers of AI-written contributions: [Dirk's rant](https://github.com/subsurface/subsurface/issues/5205#issuecomment-7711202529)
@@ -185,4 +185,12 @@ The other side:
 - add a site you know
 - if you're building an app: read the extract, key on the node ID, send fixes to OSM
 - [join in on the issue](https://github.com/subsurface/subsurface/issues/4589)
+
+## What they look like
+
+The first screenshot of 107 of the [110 apps]({% post_url 2026-12-17-dive-apps-site-list %}), numbered as in the list. They come from the App Store where there's an iPhone app, and otherwise from the website on a phone. The other three are missing: ScubaDooba blocks automated browsers, and OpenDive Atlas and DiveCohorts weren't working on 23 December 2026. Tap a sheet to see it full size.
+
+[![Screenshots of apps 1 to 56]({{ site.baseurl }}/assets/26/12/dive-apps-contact-sheet-1.webp)]({{ site.baseurl }}/assets/26/12/dive-apps-contact-sheet-1.webp)
+
+[![Screenshots of apps 57 to 110]({{ site.baseurl }}/assets/26/12/dive-apps-contact-sheet-2.webp)]({{ site.baseurl }}/assets/26/12/dive-apps-contact-sheet-2.webp)
 
