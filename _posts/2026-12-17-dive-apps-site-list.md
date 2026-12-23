@@ -30,6 +30,25 @@ If you know of one that's missing, or something here is wrong, please let me kno
 
 The list is probably incomplete, especially for Android-only and web-only apps.
 
+<style>
+  /* Let the table run the width of the window. The 3em left over keeps
+     clear of the scrollbar. Below 1300px the column sits 1em from the
+     left edge rather than centred. It still scrolls when it doesn't fit. */
+  article.post table {
+    width: calc(100vw - 3em);
+    max-width: none;
+  }
+  @media screen and (min-width: 1300px) {
+    article.post table {
+      margin-left: calc(50% - 50vw + 1.5em);
+    }
+  }
+  /* stop the thumbnails being squashed when the table scrolls */
+  article.post td img {
+    max-width: none;
+  }
+</style>
+
 | # | Screen | App | Released | Sites claimed | Area | Source of sites | Open source | Platforms | Found via |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | [![Thermocline screenshot]({{ site.baseurl }}/assets/26/12/dive-apps/001-thermocline-thumb.webp){: width="48" height="104" loading="lazy"}]({{ site.baseurl }}/assets/26/12/dive-apps/001-thermocline.webp) | [Thermocline](https://scubaboard.com/community/threads/thermocline-a-dive-log-for-iphone-and-mac-testflight-beta.671837/) | Nov 2026\* | 73,000+ (with wrecks) | World | Partly OSM ([≈13,700 sites published](https://github.com/616fun/thermocline-site-data)) | OSM data only | iOS, Mac (beta) | ScubaBoard |
